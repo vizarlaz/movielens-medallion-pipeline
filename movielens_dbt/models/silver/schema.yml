@@ -1,0 +1,27 @@
+version: 2
+models:
+  - name: silver_movies_clean
+    columns:
+      - name: movie_id
+        tests: [unique, not_null]
+  - name: silver_ratings_clean
+    columns:
+      - name: movie_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('silver_movies_clean')
+              field: movie_id
+      - name: user_id
+        tests: [not_null]
+      - name: rating
+        tests: [not_null]
+  - name: silver_movie_genres
+    columns:
+      - name: movie_id
+        tests:
+          - relationships:
+              to: ref('silver_movies_clean')
+              field: movie_id
+      - name: genre
+        tests: [not_null]

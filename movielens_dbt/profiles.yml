@@ -1,0 +1,12 @@
+movielens_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST', 'localhost') }}"
+      port: "{{ env_var('DB_PORT', '5434') | int }}"
+      user: airflow
+      pass: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: movielens_dw
+      schema: public
+      threads: 4

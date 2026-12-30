@@ -1,0 +1,7 @@
+.env
+.venv-ingest/
+__pycache__/
+data/raw/*.csv
+movielens_dbt/target/
+movielens_dbt/logs/
+movielens_dbt/.user.yml

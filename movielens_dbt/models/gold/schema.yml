@@ -1,0 +1,20 @@
+version: 2
+models:
+  - name: gold_top_movies
+    columns:
+      - name: movie_id
+        tests: [unique, not_null]
+      - name: avg_rating
+        tests: [not_null]
+  - name: gold_genre_performance
+    columns:
+      - name: genre
+        tests: [unique, not_null]
+  - name: gold_rating_by_decade
+    columns:
+      - name: decade
+        tests: [unique, not_null]
+  - name: gold_user_activity
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
